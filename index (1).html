@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arush Srivastava — UI/UX & Product Designer Portfolio</title>
+  <meta name="description" content="UI/UX and Product Design portfolio of Arush Srivastava based in Gurugram, Haryana. Featuring MedTrack, Harvestly, Pawsitively Perfect, and Specscart.co.uk Redesign case studies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" id="nav-brand-link" class="brand-mark">
+        <span class="brand-monogram">AS</span>
+        <span>Arush Srivastava</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work" data-nav="work">Case Studies</a>
+        <a href="#approach" data-nav="approach">Philosophy</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a id="nav-resume-btn" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+        <a href="#contact" id="nav-contact-btn" class="btn btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="home-view">
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">User Experience Designer · Gurugram, Haryana</p>
+            <h1>Namaste, I am <em>Arush Srivastava</em>.</h1>
+            <p id="hero-bio" class="hero-lead"></p>
+            <div class="hero-cta-row">
+              <a href="#work" class="btn btn-primary">Explore Case Studies ↓</a>
+              <a id="hero-resume-link" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Resume ↗</a>
+              <a id="hero-linkedin-link" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Designer Snapshot">
+            <div class="profile-card-top">
+              <div class="avatar-badge">AS</div>
+              <div>
+                <h2>Arush Srivastava</h2>
+                <p class="meta">Product & UX Designer · Business Graduate</p>
+              </div>
+            </div>
+            <ul class="profile-facts">
+              <li><span>Location</span><strong>Gurugram, Haryana</strong></li>
+              <li><span>Focus</span><strong>UX Research · Flows · UI Systems</strong></li>
+              <li><span>Core Tools</span><strong>Figma · Wireframing · Google Forms</strong></li>
+              <li><span>Case Studies</span><strong>4 End-to-End Projects</strong></li>
+            </ul>
+          </aside>
+        </div>
+
+        <div id="metrics-strip" class="metrics-strip"></div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected Case Studies</p>
+            <h2 class="section-title">Research-backed product work</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter case studies">
+            <button class="filter-pill active" data-filter="all" id="filter-all">All Work (4)</button>
+            <button class="filter-pill" data-filter="mobile" id="filter-mobile">Mobile Apps (3)</button>
+            <button class="filter-pill" data-filter="web" id="filter-web">Web Redesign (1)</button>
+          </div>
+        </div>
+        <div id="case-grid" class="case-grid"></div>
+      </div>
+    </section>
+
+    <section id="approach" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How I Work</p>
+            <h2 class="section-title">Where user empathy meets business clarity</h2>
+          </div>
+        </div>
+        <div class="philosophy-grid">
+          <article class="philosophy-card">
+            <div class="philosophy-num">01 / RESEARCH FIRST</div>
+            <h3>Evidence over assumptions</h3>
+            <p>Every product begins with Google Forms surveys, Play Store review audits, and structured user interviews—letting real friction points shape scope, even when data tells us what to leave out.</p>
+          </article>
+          <article class="philosophy-card">
+            <div class="philosophy-num">02 / TASK EFFICIENCY</div>
+            <h3>Frictionless flows</h3>
+            <p>Whether cutting checkout from 9 steps to 5 in Harvestly or offering AI prescription scans alongside manual entry in MedTrack, I focus on helping users complete core tasks quickly and accurately.</p>
+          </article>
+          <article class="philosophy-card">
+            <div class="philosophy-num">03 / BUSINESS LENS</div>
+            <h3>Design that drives growth</h3>
+            <p>With a business graduate background, I align UX heuristics, transparent pricing, and clear visual hierarchy with conversion, retention, and marketplace trust.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <p class="eyebrow" style="color: #9ED6CC;">Get in Touch</p>
+            <h2>Let's design something clear & meaningful.</h2>
+            <p>Open to product design roles, UX audits, and end-to-end mobile or web collaborations.</p>
+          </div>
+          <div class="contact-cards">
+            <button type="button" id="copy-email-btn" class="contact-row" style="text-align: left; width: 100%;">
+              <div>
+                <small>Email</small>
+                <span id="contact-email-text">arushsrivastava14@gmail.com</span>
+              </div>
+              <span style="font-size: 0.78rem; font-weight: 700;">Copy</span>
+            </button>
+            <a href="tel:+916386239311" class="contact-row">
+              <div>
+                <small>Phone</small>
+                <span>+91 6386239311</span>
+              </div>
+              <span style="font-size: 0.78rem; font-weight: 700;">Call ↗</span>
+            </a>
+            <a id="contact-linkedin-link" class="contact-row" target="_blank" rel="noopener noreferrer">
+              <div>
+                <small>LinkedIn</small>
+                <span>linkedin.com/in/arush99</span>
+              </div>
+              <span style="font-size: 0.78rem; font-weight: 700;">Connect ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CASE STUDY DETAIL VIEW -->
+  <div id="case-detail-view" class="view-hidden"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Arush Srivastava · Product & UX Designer</span>
+      <span>Gurugram, Haryana · <a href="https://www.linkedin.com/in/arush99/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">LinkedIn ↗</a></span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
