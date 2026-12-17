@@ -988,72 +988,63 @@ html.theme-dark .cat--lime {
 }
 
 /* ==========================================================================
-   FEATURED ALTERNATING 12-COLUMN PROJECTS
+   FEATURED PROJECTS (Mockup on Top, Editorial Description & Credits Below)
    ========================================================================== */
 .f-featured-stack {
   display: flex;
   flex-direction: column;
+  gap: clamp(48px, 8svh, 96px);
+  padding: clamp(32px, 5svh, 72px) 0;
 }
 
 .f-project-section {
-  min-height: 86svh;
-  padding: clamp(56px, 9svh, 110px) var(--edge);
-  display: flex;
-  align-items: center;
+  padding: 0 var(--edge);
 }
 
-.f-project-grid {
+.f-project-stack {
   width: 100%;
-  max-width: 1420px;
+  max-width: 1120px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .f-project-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-
-  .f-project-section.is-right .f-project-info {
-    grid-column: 1 / span 4;
-    grid-row: 1;
-  }
-  .f-project-section.is-right .f-project-media-link {
-    grid-column: 6 / span 7;
-    grid-row: 1;
-  }
-
-  .f-project-section.is-left .f-project-media-link {
-    grid-column: 1 / span 7;
-    grid-row: 1;
-  }
-  .f-project-section.is-left .f-project-info {
-    grid-column: 9 / span 4;
-    grid-row: 1;
-  }
-}
-
-.f-project-info {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.f-project-lead {
-  margin: 0;
-  font-size: clamp(21px, 2.15vw, 32px);
-  font-weight: 400;
-  line-height: 1.22;
-  letter-spacing: -0.025em;
-  color: var(--ink);
+  gap: 24px;
 }
 
 .f-project-media-link {
   display: block;
+  width: 100%;
+}
+
+.f-project-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px 40px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .f-project-info {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  }
+}
+
+.f-project-info-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.f-project-credits {
+  padding-top: 4px;
+}
+
+.f-project-lead {
+  margin: 0;
+  font-size: clamp(19px, 1.9vw, 27px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 /* ==========================================================================

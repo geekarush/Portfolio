@@ -61,32 +61,38 @@ export default function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 3. Featured Projects — 3 Alternating Full-Viewport 12-Col Sections */}
+      {/* 3. Featured Projects — Mockup on Top, Editorial Details Below */}
       <section id="work" className="f-featured-stack" aria-label="Featured Case Studies">
         {featured.map((cs, idx) => {
-          const isLeftMedia = idx % 2 === 1;
           const badge = getCategoryBadge(cs);
 
           return (
-            <article
-              key={cs.id}
-              className={`f-project-section ${isLeftMedia ? "is-left" : "is-right"}`}
-            >
-              <ScrollReveal className="f-project-grid">
+            <article key={cs.id} className="f-project-section">
+              <ScrollReveal className="f-project-stack">
+                <Link
+                  href={`/work/${cs.slug}`}
+                  className="f-project-media-link"
+                  aria-label={`Explore ${cs.fullTitle}`}
+                >
+                  <HalftoneCard id={cs.id} priority={idx === 0} label="EXPLORE PROJECT" />
+                </Link>
+
                 <div className="f-project-info">
-                  <p className="f-project-lead">{cs.summary}</p>
-
-                  <Link href={`/work/${cs.slug}`} className="f-project-title-link">
-                    {cs.fullTitle}
-                  </Link>
-
-                  <div className="f-cat-line">
-                    <span className={`f-cat-sq ${badge.cls}`} aria-hidden="true" />
-                    <span className="f-cat-strong">{badge.label}</span>
-                    <span className="f-cat-sub">{cs.category}</span>
+                  <div className="f-project-info-main">
+                    <p className="f-project-lead">{cs.summary}</p>
+                    <div className="f-bento-title-row">
+                      <Link href={`/work/${cs.slug}`} className="f-project-title-link">
+                        {cs.fullTitle}
+                      </Link>
+                      <span className="f-cat-line">
+                        <span className={`f-cat-sq ${badge.cls}`} aria-hidden="true" />
+                        <span className="f-cat-strong">{badge.label}</span>
+                        <span className="f-cat-sub">{cs.category}</span>
+                      </span>
+                    </div>
                   </div>
 
-                  <dl className="f-credits">
+                  <dl className="f-credits f-project-credits">
                     <dt>ROLE</dt>
                     <dd>{cs.roleLabel ?? "End-to-End UX & UI Designer"}</dd>
                     <dt>IMPACT</dt>
@@ -95,14 +101,6 @@ export default function HomePage() {
                     <dd>{cs.tags.slice(0, 4).join(" · ")}</dd>
                   </dl>
                 </div>
-
-                <Link
-                  href={`/work/${cs.slug}`}
-                  className="f-project-media-link"
-                  aria-label={`Explore ${cs.fullTitle}`}
-                >
-                  <HalftoneCard id={cs.id} priority={idx === 0} label="EXPLORE PROJECT" />
-                </Link>
               </ScrollReveal>
             </article>
           );
