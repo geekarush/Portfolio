@@ -63,7 +63,7 @@ export function EditorialCanvas() {
       mouseY = e.clientY / Math.max(1, height);
     };
 
-    // Draw a sweeping 3D-like halftone dot-matrix wave ribbon
+    // Draw a sweeping 3D-like halftone dot-matrix wave ribbon (soft & readable behind text)
     const drawHalftoneWave = (
       baseY: number,
       xStart: number,
@@ -72,11 +72,12 @@ export function EditorialCanvas() {
       tilt: number,
       t: number,
       phase: number,
-      dotColor: string
+      dotColor: string,
+      maxAlpha = 0.24
     ) => {
       if (baseY < -280 || baseY > height + 280) return;
-      const cols = Math.min(54, Math.max(26, Math.round((xEnd - xStart) / 14)));
-      const rows = 9;
+      const cols = Math.min(54, Math.max(26, Math.round((xEnd - xStart) / 15)));
+      const rows = 8;
       ctx.fillStyle = dotColor;
 
       for (let c = 0; c <= cols; c++) {
@@ -88,19 +89,20 @@ export function EditorialCanvas() {
         const spineY =
           baseY +
           (u - 0.5) * tilt +
-          Math.sin(u * 4.2 + t * 0.75 + phase) * amp +
-          Math.cos(u * 2.1 - t * 0.45 + phase) * (amp * 0.42);
+          Math.sin(u * 4.2 + t * 0.7 + phase) * amp +
+          Math.cos(u * 2.1 - t * 0.42 + phase) * (amp * 0.4);
 
         for (let r = 0; r < rows; r++) {
           const v = r / (rows - 1) - 0.5;
-          const spread = 56 + Math.sin(u * 3.4 + t * 0.5 + phase) * 24;
-          const dy = v * spread + Math.sin(u * 5.6 + r * 0.45 + t * 0.9) * 7;
+          const spread = 52 + Math.sin(u * 3.4 + t * 0.5 + phase) * 20;
+          const dy = v * spread + Math.sin(u * 5.6 + r * 0.45 + t * 0.85) * 6;
           const y = spineY + dy;
           if (y < -20 || y > height + 20) continue;
 
           const rowWeight = 1 - Math.abs(v) * 1.45;
-          const radius = Math.max(0.55, (0.7 + rowWeight * 2.15) * (0.45 + envelope * 0.75));
-          ctx.globalAlpha = Math.min(0.88, Math.max(0.1, (0.18 + rowWeight * 0.65) * envelope));
+          const radius = Math.max(0.5, (0.55 + rowWeight * 1.45) * (0.45 + envelope * 0.7));
+          const alpha = (0.12 + rowWeight * 0.72) * envelope * maxAlpha;
+          ctx.globalAlpha = Math.min(maxAlpha, Math.max(0.03, alpha));
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           ctx.fill();
@@ -161,11 +163,11 @@ export function EditorialCanvas() {
     const drawDotGrid = (x: number, y: number, cols: number, rows: number, gap: number, color: string) => {
       if (y < -150 || y > height + 150) return;
       ctx.fillStyle = color;
-      ctx.globalAlpha = 0.48;
+      ctx.globalAlpha = 0.24;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           ctx.beginPath();
-          ctx.arc(x + c * gap, y + r * gap, 1.25, 0, Math.PI * 2);
+          ctx.arc(x + c * gap, y + r * gap, 1.1, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -179,7 +181,7 @@ export function EditorialCanvas() {
       ctx.translate(cx, cy);
       ctx.rotate(angle);
       ctx.strokeStyle = color;
-      ctx.globalAlpha = 0.45;
+      ctx.globalAlpha = 0.24;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(-size, 0);
@@ -213,10 +215,12 @@ export function EditorialCanvas() {
       const footerEl = document.querySelector<HTMLElement>(".f-footer");
       const footerTop = footerEl ? footerEl.getBoundingClientRect().top : height + 999;
 
-      const inkColor = isDark ? "#ece9e4" : "#1b1b1b";
+      const inkColor = isDark ? "#ece9e4" : "#3a3936";
       const violet = "#7050ff";
       const lime = "#d0ff00";
       const orange = "#ff5428";
+      const heroWaveAlpha = isDark ? 0.34 : 0.25;
+      const bodyWaveAlpha = isDark ? 0.2 : 0.14;
 
       const px = (smoothMx - 0.5) * 22;
       const py = (smoothMy - 0.5) * 16;
@@ -251,7 +255,8 @@ export function EditorialCanvas() {
         125,
         t,
         0.4,
-        waveColorForY(w1y)
+        waveColorForY(w1y),
+        heroWaveAlpha
       );
 
       // Top-left violet Pixel X + subtle orbital arc + 5x5 grid + reticles
@@ -280,7 +285,8 @@ export function EditorialCanvas() {
         195,
         t,
         2.1,
-        waveColorForY(w2y)
+        waveColorForY(w2y),
+        heroWaveAlpha
       );
 
       // Bottom-right violet corner arc + subtle 6x4 dot grid
@@ -297,7 +303,7 @@ export function EditorialCanvas() {
 
       // ---- CHAPTER 2: ABOUT & FEATURED PROJECTS (1.1 – 3.6 vh) ----
       const w3y = sy(1.48, 0.7);
-      drawHalftoneWave(w3y, -40, width + 40, 32, -80, t, 3.6, waveColorForY(w3y));
+      drawHalftoneWave(w3y, -40, width + 40, 32, -80, t, 3.6, waveColorForY(w3y), bodyWaveAlpha);
 
       drawThickArc(
         width * 0.96 + px * 0.5,
@@ -322,7 +328,17 @@ export function EditorialCanvas() {
       );
 
       const w4y = sy(2.92, 0.72);
-      drawHalftoneWave(w4y, width * 0.18, width * 1.05, 36, -120, t, 5.1, waveColorForY(w4y));
+      drawHalftoneWave(
+        w4y,
+        width * 0.18,
+        width * 1.05,
+        36,
+        -120,
+        t,
+        5.1,
+        waveColorForY(w4y),
+        bodyWaveAlpha
+      );
 
       // ---- CHAPTER 3: APPROACH & BENTO SHOWCASE (3.6 – 5.4 vh) ----
       drawPixelX(width * 0.91 + px * 0.5, sy(3.65, 0.68), Math.min(14, width * 0.012), orange, t + 1.5);
@@ -366,7 +382,8 @@ export function EditorialCanvas() {
           -55,
           t,
           1.2,
-          "#ece9e4"
+          "#ece9e4",
+          0.32
         );
       }
 
@@ -387,7 +404,7 @@ export function EditorialCanvas() {
                 : onFooter
                   ? "#ece9e4"
                   : inkColor;
-        ctx.globalAlpha = p.kind === "ink" ? 0.42 : 0.78;
+        ctx.globalAlpha = p.kind === "ink" ? 0.16 : 0.62;
         if (p.square) {
           ctx.fillRect(pxScreen, pyScreen, p.size * 1.6, p.size * 1.6);
         } else {
