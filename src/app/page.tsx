@@ -63,12 +63,35 @@ export default function HomePage() {
 
       {/* 3. Featured Projects — Mockup on Top, Editorial Details Below */}
       <section id="work" className="f-featured-stack" aria-label="Featured Case Studies">
+        <ScrollReveal className="f-section-header f-section-header--featured">
+          <div className="f-section-header-left">
+            <span className="f-cat-line">
+              <span className="f-cat-sq cat--violet" aria-hidden="true" />
+              <span className="f-mono-eyebrow">SELECTED WORK · 01 — 03</span>
+            </span>
+            <h2 className="f-section-heading">Featured Case Studies &amp; Redesigns</h2>
+          </div>
+          <Link href="/work" className="f-project-title-link">
+            VIEW ALL 06 PROJECTS ↗
+          </Link>
+        </ScrollReveal>
+
         {featured.map((cs, idx) => {
           const badge = getCategoryBadge(cs);
 
           return (
             <article key={cs.id} className="f-project-section">
               <ScrollReveal className="f-project-stack">
+                <div className="f-project-kicker">
+                  <span className="f-mono-eyebrow">
+                    CASE {cs.order} / {cs.title.toUpperCase()}
+                  </span>
+                  <span className="f-cat-line">
+                    <span className={`f-cat-sq ${badge.cls}`} aria-hidden="true" />
+                    <span className="f-cat-strong">{badge.label}</span>
+                  </span>
+                </div>
+
                 <Link
                   href={`/work/${cs.slug}`}
                   className="f-project-media-link"
@@ -163,7 +186,18 @@ export default function HomePage() {
       </section>
 
       {/* 5. Asymmetric Showcase Bento Grid — Live Products + Pawsitively Perfect + Violet "See all projects" */}
-      <section className="f-showcase" aria-label="Live Products and More Case Studies">
+      <section id="live-projects" className="f-showcase" aria-label="Live Products and More Case Studies">
+        <ScrollReveal className="f-section-header f-section-header--showcase">
+          <div className="f-section-header-left">
+            <span className="f-cat-line">
+              <span className="f-cat-sq cat--lime" aria-hidden="true" />
+              <span className="f-mono-eyebrow">SHIPPED IN PRODUCTION &amp; MORE</span>
+            </span>
+            <h2 className="f-section-heading">Live Products &amp; More Case Studies</h2>
+          </div>
+          <span className="f-mono-eyebrow">DAYS AHEAD · SKINQ · PAWSITIVELY PERFECT</span>
+        </ScrollReveal>
+
         <ScrollReveal className="f-showcase-grid">
           {bentoWide && (
             <Link href={`/work/${bentoWide.slug}`} className="f-bento-card is-wide">

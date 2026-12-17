@@ -988,8 +988,61 @@ html.theme-dark .cat--lime {
 }
 
 /* ==========================================================================
-   FEATURED PROJECTS (Mockup on Top, Editorial Description & Credits Below)
+   SECTION HEADERS & FEATURED PROJECTS (Mockup on Top, Description Below)
    ========================================================================== */
+.f-section-header {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--edge) 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.f-section-header--featured {
+  max-width: calc(1120px + var(--edge) * 2);
+}
+
+.f-section-header--showcase {
+  max-width: 1420px;
+  padding: 0 0 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+.f-section-header--featured::after {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-top: 8px;
+}
+
+.f-section-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f-section-heading {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.f-project-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .f-featured-stack {
   display: flex;
   flex-direction: column;
