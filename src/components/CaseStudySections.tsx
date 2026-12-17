@@ -1046,7 +1046,7 @@ function PawsitivelyView({ cs }: { cs: CaseStudy }) {
 }
 
 function SpecscartAuditCard({ audit }: { audit: SpecscartAudit }) {
-  const [mode, setMode] = useState<"before" | "after" | "compare">("after");
+  const [mode, setMode] = useState<"before" | "after" | "compare">("before");
   const [lightboxSide, setLightboxSide] = useState<"before" | "after" | null>(null);
 
   const images = SPECSCART_IMAGES[audit.id];
@@ -1064,7 +1064,7 @@ function SpecscartAuditCard({ audit }: { audit: SpecscartAudit }) {
     <article className="cs-panel">
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
         <div>
-          <span className="eyebrow" style={{ color: "#5EEAD4" }}>
+          <span className="eyebrow" style={{ color: "#0D9488" }}>
             Heuristic {audit.number}
           </span>
           <h3 style={{ fontSize: "1.15rem", margin: "4px 0 0" }}>{audit.title}</h3>
