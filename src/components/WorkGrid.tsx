@@ -3,9 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CASE_STUDIES, type FilterGroup } from "@/data/portfolio";
-import { ProjectArtboard, getFrameBackground } from "./ProjectArtboard";
+import { HalftoneCard } from "./HalftoneCard";
 
 type FilterValue = "all" | FilterGroup;
+
+function getCategoryMeta(group: FilterGroup) {
+  if (group === "live") return { label: "LIVE PRODUCT", cls: "cat--lime" };
+  if (group === "web") return { label: "UX REDESIGN", cls: "cat--orange" };
+  return { label: "CASE STUDY", cls: "cat--violet" };
+}
 
 export function WorkGrid() {
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -15,78 +21,68 @@ export function WorkGrid() {
       ? CASE_STUDIES
       : CASE_STUDIES.filter((cs) => cs.filterGroup === filter);
 
-  const spanPatternAll = ["span-8", "span-4", "span-4", "span-8", "span-8", "span-4"];
-
   return (
-    <section id="work" className="work-section">
-      <div className="container">
-        <div className="filter-row" role="tablist" aria-label="Filter projects">
+    <section id="work-index" className="f-work-index">
+      <div className="f-container">
+        <div className="f-filter-row" role="tablist" aria-label="Filter projects">
           {(
             [
-              ["all", "All"],
-              ["live", "Live"],
-              ["mobile", "Case Studies"],
-              ["web", "Redesigns"],
-            ] as [FilterValue, string][]
-          ).map(([val, label]) => (
+              ["all", "All", null],
+              ["live", "Live", "cat--lime"],
+              ["mobile", "Case Studies", "cat--violet"],
+              ["web", "Redesigns", "cat--orange"],
+            ] as [FilterValue, string, string | null][]
+          ).map(([val, label, dotCls]) => (
             <button
               key={val}
               type="button"
               role="tab"
               aria-selected={filter === val}
               onClick={() => setFilter(val)}
-              className={`pill filter-pill ${filter === val ? "active" : ""}`}
+              className={`f-filter-btn ${filter === val ? "is-active" : ""}`}
             >
-              {label}
+              {dotCls && <span className={`f-cat-sq ${dotCls}`} aria-hidden="true" />}
+              <span>{label}</span>
             </button>
           ))}
         </div>
 
-        <div className="work-grid">
+        <div className="f-index-grid">
           {filtered.map((cs, idx) => {
-            const spanClass =
-              filter === "all"
-                ? spanPatternAll[idx] || "span-6"
-                : filtered.length === 1
-                  ? "span-8"
-                  : filtered.length === 2
-                    ? "span-6"
-                    : idx === 0
-                      ? "span-8"
-                      : "span-4";
-            const isCompact = spanClass === "span-4";
+            const cat = getCategoryMeta(cs.filterGroup);
+            const isWide = filter === "all" && (idx === 0 || idx === 3);
 
             return (
               <Link
                 key={cs.id}
                 href={`/work/${cs.slug}`}
-                className={`work-card ${spanClass}`}
+                className={`f-bento-card ${isWide ? "is-wide" : ""}`}
               >
-                <div
-                  className="work-media"
-                  style={{ background: getFrameBackground(cs.id) }}
-                >
-                  <div className="work-media-inner">
-                    <ProjectArtboard id={cs.id} compact={isCompact} priority={idx < 2} />
+                <HalftoneCard
+                  id={cs.id}
+                  compact={!isWide}
+                  priority={idx < 2}
+                  tall={isWide}
+                  label={cs.filterGroup === "live" ? "VIEW LIVE CASE" : "EXPLORE PROJECT"}
+                />
+
+                <div className="f-bento-info">
+                  <p className="f-bento-lead">{cs.summary}</p>
+                  <div className="f-bento-title-row">
+                    <span className="f-project-title-link">{cs.fullTitle}</span>
+                    <span className="f-mono-order">CASE {cs.order}</span>
                   </div>
-                </div>
-                <div className="work-meta">
-                  <div>
-                    <h3 className="work-title">{cs.fullTitle}</h3>
-                    <p className="work-sub">
-                      {cs.category} · {cs.keyMetric}
-                    </p>
+                  <div className="f-cat-line">
+                    <span className={`f-cat-sq ${cat.cls}`} aria-hidden="true" />
+                    <span className="f-cat-strong">{cat.label}</span>
+                    <span className="f-cat-sub">{cs.category}</span>
                   </div>
-                  <span className="work-year">
-                    {cs.filterGroup === "live" ? (
-                      <span className="live-indicator">
-                        <span className="live-dot" aria-hidden="true" />
-                        Live · {cs.order}
-                      </span>
-                    ) : (
-                      `Case ${cs.order}`
-                    )}
-                  </span>
+                  <dl className="f-credits">
+                    <dt>ROLE</dt>
+                    <dd>{cs.roleLabel ?? "End-to-End UX & UI Designer"}</dd>
+                    <dt>IMPACT</dt>
+                    <dd>{cs.keyMetric}</dd>
+                  </dl>
                 </div>
               </Link>
             );

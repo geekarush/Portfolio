@@ -110,7 +110,7 @@ function DonutSvg({ pct, color }: { pct: number; color: string }) {
         strokeLinecap="round"
         transform="rotate(-90 30 30)"
       />
-      <text x="30" y="34" textAnchor="middle" fontSize="12" fontWeight="500" fill="#fdfdfd">
+      <text x="30" y="34" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">
         {pct}%
       </text>
     </svg>
@@ -892,7 +892,7 @@ function PawsitivelyView({ cs }: { cs: CaseStudy }) {
                   {s.persona.age} · {s.persona.occupation} · Pet: {s.persona.petName}
                 </div>
               </div>
-              <span className="tag-chip" style={{ borderColor: "rgba(215,168,110,0.4)", color: "#EBE1B0" }}>
+              <span className="tag-chip" style={{ borderColor: "var(--color-border-strong)", color: "var(--color-text)" }}>
                 &ldquo;{s.persona.quote}&rdquo;
               </span>
             </div>
@@ -954,7 +954,7 @@ function PawsitivelyView({ cs }: { cs: CaseStudy }) {
                         key={idx}
                         style={
                           idx === 3
-                            ? { background: "rgba(215,168,110,0.12)", color: "#fdfdfd" }
+                            ? { background: "rgba(112, 80, 255, 0.12)", color: "var(--color-text)", fontWeight: 500 }
                             : { color: "var(--color-text-muted)" }
                         }
                       >
