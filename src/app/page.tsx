@@ -5,25 +5,23 @@ import { HalftoneCard } from "@/components/HalftoneCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 function getCategoryBadge(cs: CaseStudy) {
-  if (cs.filterGroup === "live") return { label: "LIVE PRODUCT", cls: "cat--lime" };
+  if (cs.filterGroup === "live") return { label: "LIVE PROJECT", cls: "cat--lime" };
   if (cs.filterGroup === "web") return { label: "UX REDESIGN", cls: "cat--orange" };
   return { label: "CASE STUDY", cls: "cat--violet" };
 }
 
 export default function HomePage() {
-  // Featured alternating 12-col showcases (3 flagship case studies/redesigns)
-  const featuredIds = ["medtrack", "harvestly", "specscart"];
-  const featured = featuredIds
+  // All 4 Case Studies & Redesigns grouped together (01–04)
+  const caseStudyIds = ["medtrack", "harvestly", "pawsitively-perfect", "specscart"];
+  const caseStudies = caseStudyIds
     .map((id) => CASE_STUDIES.find((c) => c.id === id))
     .filter((c): c is CaseStudy => Boolean(c));
 
-  // Asymmetric 3-column bento showcase (remaining 3: Days Ahead, SKINQ, Pawsitively Perfect)
-  const bentoIds = ["days-ahead", "skinq", "pawsitively-perfect"];
-  const bento = bentoIds
+  // Dedicated Live Projects section (Days Ahead & SKINQ)
+  const liveIds = ["days-ahead", "skinq"];
+  const liveProjects = liveIds
     .map((id) => CASE_STUDIES.find((c) => c.id === id))
     .filter((c): c is CaseStudy => Boolean(c));
-
-  const [bentoWide, bentoTall, bentoThird] = bento;
 
   return (
     <main>
@@ -61,22 +59,22 @@ export default function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 3. Featured Projects — Mockup on Top, Editorial Details Below */}
-      <section id="work" className="f-featured-stack" aria-label="Featured Case Studies">
+      {/* 3. All 4 Case Studies & Redesigns Grouped Together — Mockup on Top, Details Below */}
+      <section id="work" className="f-featured-stack" aria-label="Case Studies">
         <ScrollReveal className="f-section-header f-section-header--featured">
           <div className="f-section-header-left">
             <span className="f-cat-line">
               <span className="f-cat-sq cat--violet" aria-hidden="true" />
-              <span className="f-mono-eyebrow">SELECTED WORK · 01 — 03</span>
+              <span className="f-mono-eyebrow">SELECTED WORK · 01 — 04</span>
             </span>
-            <h2 className="f-section-heading">Featured Case Studies &amp; Redesigns</h2>
+            <h2 className="f-section-heading">Case Studies &amp; Redesigns</h2>
           </div>
           <Link href="/work" className="f-project-title-link">
             VIEW ALL 06 PROJECTS ↗
           </Link>
         </ScrollReveal>
 
-        {featured.map((cs, idx) => {
+        {caseStudies.map((cs, idx) => {
           const badge = getCategoryBadge(cs);
 
           return (
@@ -185,102 +183,52 @@ export default function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 5. Asymmetric Showcase Bento Grid — Live Products + Pawsitively Perfect + Violet "See all projects" */}
-      <section id="live-projects" className="f-showcase" aria-label="Live Products and More Case Studies">
+      {/* 5. Dedicated Live Projects Section (Days Ahead & SKINQ) + See All Projects CTA */}
+      <section id="live-projects" className="f-showcase" aria-label="Live Projects">
         <ScrollReveal className="f-section-header f-section-header--showcase">
           <div className="f-section-header-left">
             <span className="f-cat-line">
               <span className="f-cat-sq cat--lime" aria-hidden="true" />
-              <span className="f-mono-eyebrow">SHIPPED IN PRODUCTION &amp; MORE</span>
+              <span className="f-mono-eyebrow">SHIPPED IN PRODUCTION · 01 — 02</span>
             </span>
-            <h2 className="f-section-heading">Live Products &amp; More Case Studies</h2>
+            <h2 className="f-section-heading">Live Projects</h2>
           </div>
-          <span className="f-mono-eyebrow">DAYS AHEAD · SKINQ · PAWSITIVELY PERFECT</span>
+          <span className="f-mono-eyebrow">DAYS AHEAD · SKINQ</span>
         </ScrollReveal>
 
-        <ScrollReveal className="f-showcase-grid">
-          {bentoWide && (
-            <Link href={`/work/${bentoWide.slug}`} className="f-bento-card is-wide">
-              <HalftoneCard
-                id={bentoWide.id}
-                tall
-                label="VIEW LIVE CASE"
-              />
-              <div className="f-bento-info">
-                <p className="f-bento-lead is-large">{bentoWide.summary}</p>
-                <div className="f-bento-title-row">
-                  <span className="f-project-title-link">{bentoWide.fullTitle}</span>
-                  <span className="f-cat-line">
-                    <span className="f-cat-sq cat--lime" aria-hidden="true" />
-                    <span className="f-cat-strong">LIVE PRODUCT</span>
-                    <span className="f-cat-sub">{bentoWide.category}</span>
-                  </span>
-                </div>
-                <dl className="f-credits">
-                  <dt>ROLE</dt>
-                  <dd>{bentoWide.roleLabel ?? "UI/UX Product Designer"}</dd>
-                  <dt>SKILLS</dt>
-                  <dd>{bentoWide.tags.slice(0, 4).join(" · ")}</dd>
-                </dl>
-              </div>
-            </Link>
-          )}
-
-          {bentoTall && (
-            <Link href={`/work/${bentoTall.slug}`} className="f-bento-card">
-              <HalftoneCard
-                id={bentoTall.id}
-                compact
-                tall
-                label="VIEW LIVE CASE"
-              />
-              <div className="f-bento-info">
-                <p className="f-bento-lead">{bentoTall.summary}</p>
-                <span className="f-project-title-link">{bentoTall.fullTitle}</span>
-                <div className="f-cat-line">
+        <ScrollReveal className="f-live-grid">
+          {liveProjects.map((cs, idx) => (
+            <Link key={cs.id} href={`/work/${cs.slug}`} className="f-bento-card">
+              <div className="f-project-kicker">
+                <span className="f-mono-eyebrow">
+                  LIVE 0{idx + 1} / {cs.title.toUpperCase()}
+                </span>
+                <span className="f-cat-line">
                   <span className="f-cat-sq cat--lime" aria-hidden="true" />
-                  <span className="f-cat-strong">LIVE PRODUCT</span>
-                  <span className="f-cat-sub">{bentoTall.category}</span>
-                </div>
-                <dl className="f-credits">
-                  <dt>ROLE</dt>
-                  <dd>{bentoTall.roleLabel ?? "UI/UX Product Designer"}</dd>
-                  <dt>SKILLS</dt>
-                  <dd>{bentoTall.tags.slice(0, 3).join(" · ")}</dd>
-                </dl>
+                  <span className="f-cat-strong">LIVE PROJECT</span>
+                </span>
               </div>
-            </Link>
-          )}
-
-          {bentoThird && (
-            <Link href={`/work/${bentoThird.slug}`} className="f-bento-card">
-              <HalftoneCard
-                id={bentoThird.id}
-                compact
-                label="EXPLORE PROJECT"
-              />
+              <HalftoneCard id={cs.id} label="VIEW LIVE PROJECT" />
               <div className="f-bento-info">
-                <p className="f-bento-lead">{bentoThird.summary}</p>
-                <span className="f-project-title-link">{bentoThird.fullTitle}</span>
-                <div className="f-cat-line">
-                  <span className="f-cat-sq cat--violet" aria-hidden="true" />
-                  <span className="f-cat-strong">CASE STUDY</span>
-                  <span className="f-cat-sub">{bentoThird.category}</span>
+                <p className="f-bento-lead">{cs.summary}</p>
+                <div className="f-bento-title-row">
+                  <span className="f-project-title-link">{cs.fullTitle}</span>
+                  <span className="f-cat-sub f-mono-order">{cs.category}</span>
                 </div>
                 <dl className="f-credits">
                   <dt>ROLE</dt>
-                  <dd>{bentoThird.roleLabel ?? "End-to-End UX & UI Designer"}</dd>
-                  <dt>IMPACT</dt>
-                  <dd>{bentoThird.keyMetric}</dd>
+                  <dd>{cs.roleLabel ?? "UI/UX Product Designer"}</dd>
+                  <dt>SKILLS</dt>
+                  <dd>{cs.tags.slice(0, 4).join(" · ")}</dd>
                 </dl>
               </div>
             </Link>
-          )}
+          ))}
 
-          {/* Signature 2-Column Electric Violet Architectural CTA Block */}
+          {/* Full-Width Electric Violet Architectural CTA Strip */}
           <Link
             href="/work"
-            className="f-bento-all"
+            className="f-bento-all f-bento-all--full"
             data-cursor-card="true"
             data-cursor-label="ALL 6 PROJECTS"
           >
@@ -289,7 +237,7 @@ export default function HomePage() {
               <span className="f-bento-all-arrow">↗</span>
             </span>
             <span className="f-bento-all-sub">
-              ALL · LIVE PRODUCTS · CASE STUDIES · REDESIGNS
+              ALL · LIVE PROJECTS · CASE STUDIES · REDESIGNS
             </span>
           </Link>
         </ScrollReveal>

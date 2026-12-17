@@ -8,7 +8,7 @@ import { HalftoneCard } from "./HalftoneCard";
 type FilterValue = "all" | FilterGroup;
 
 function getCategoryMeta(group: FilterGroup) {
-  if (group === "live") return { label: "LIVE PRODUCT", cls: "cat--lime" };
+  if (group === "live") return { label: "LIVE PROJECT", cls: "cat--lime" };
   if (group === "web") return { label: "UX REDESIGN", cls: "cat--orange" };
   return { label: "CASE STUDY", cls: "cat--violet" };
 }

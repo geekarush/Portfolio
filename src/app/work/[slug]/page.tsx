@@ -45,7 +45,7 @@ export default async function CaseStudyPage({
         : "cat--violet";
   const catName =
     cs.filterGroup === "live"
-      ? "LIVE PRODUCT"
+      ? "LIVE PROJECT"
       : cs.filterGroup === "web"
         ? "UX REDESIGN"
         : "CASE STUDY";
