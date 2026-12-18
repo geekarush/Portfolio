@@ -9,7 +9,7 @@ export default function HomePage() {
 
       <section id="work-meta" className="meta-section">
         <div className="container">
-          <div className="meta-bar">
+          <div className="meta-bar meta-bar-3">
             <div className="meta-cell">
               <span className="meta-label">Based</span>
               <span className="meta-value">{PROFILE.location}</span>
@@ -22,15 +22,11 @@ export default function HomePage() {
               <span className="meta-label">Background</span>
               <span className="meta-value">Product Design &amp; Business Graduate</span>
             </div>
-            <div className="meta-cell">
-              <span className="meta-label">Key Impact</span>
-              <span className="meta-value">9→5 Checkout · 90% Validated · 6 Audits</span>
-            </div>
           </div>
         </div>
       </section>
 
-      <WorkGrid />
+      <WorkGrid eyebrow="Selected Projects" heading="Past Work" />
 
       <section id="approach" className="editorial-section">
         <div className="container">

@@ -7,7 +7,13 @@ import { ProjectArtboard, getFrameBackground } from "./ProjectArtboard";
 
 type FilterValue = "all" | FilterGroup;
 
-export function WorkGrid() {
+export function WorkGrid({
+  eyebrow,
+  heading,
+}: {
+  eyebrow?: string;
+  heading?: string;
+} = {}) {
   const [filter, setFilter] = useState<FilterValue>("all");
 
   const filtered =
@@ -20,6 +26,13 @@ export function WorkGrid() {
   return (
     <section id="work" className="work-section">
       <div className="container">
+        {(eyebrow || heading) && (
+          <div className="work-head">
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+            {heading && <h2 className="section-serif">{heading}</h2>}
+          </div>
+        )}
+
         <div className="filter-row" role="tablist" aria-label="Filter projects">
           {(
             [
