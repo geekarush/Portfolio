@@ -110,7 +110,7 @@ function DonutSvg({ pct, color }: { pct: number; color: string }) {
         strokeLinecap="round"
         transform="rotate(-90 30 30)"
       />
-      <text x="30" y="34" textAnchor="middle" fontSize="12" fontWeight="600" fill="currentColor">
+      <text x="30" y="34" textAnchor="middle" fontSize="12" fontWeight="500" fill="#fdfdfd">
         {pct}%
       </text>
     </svg>
@@ -892,7 +892,7 @@ function PawsitivelyView({ cs }: { cs: CaseStudy }) {
                   {s.persona.age} · {s.persona.occupation} · Pet: {s.persona.petName}
                 </div>
               </div>
-              <span className="tag-chip" style={{ borderColor: "var(--color-border-strong)", color: "var(--color-text)" }}>
+              <span className="tag-chip" style={{ borderColor: "rgba(215,168,110,0.4)", color: "#EBE1B0" }}>
                 &ldquo;{s.persona.quote}&rdquo;
               </span>
             </div>
@@ -954,7 +954,7 @@ function PawsitivelyView({ cs }: { cs: CaseStudy }) {
                         key={idx}
                         style={
                           idx === 3
-                            ? { background: "rgba(112, 80, 255, 0.12)", color: "var(--color-text)", fontWeight: 500 }
+                            ? { background: "rgba(215,168,110,0.12)", color: "#fdfdfd" }
                             : { color: "var(--color-text-muted)" }
                         }
                       >
@@ -1064,7 +1064,7 @@ function SpecscartAuditCard({ audit }: { audit: SpecscartAudit }) {
     <article className="cs-panel">
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 14 }}>
         <div>
-          <span className="eyebrow" style={{ color: "#0D9488" }}>
+          <span className="eyebrow" style={{ color: "#5EEAD4" }}>
             Heuristic {audit.number}
           </span>
           <h3 style={{ fontSize: "1.15rem", margin: "4px 0 0" }}>{audit.title}</h3>

@@ -4,205 +4,116 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PROFILE } from "@/data/portfolio";
-import { BrandWordmark } from "./BrandWordmark";
+import { useResumeModal } from "@/components/ResumeModal";
 
 export function Header() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
-  const [atFooter, setAtFooter] = useState(false);
-  const [clock, setClock] = useState("GURUGRAM · IST");
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const { openResume } = useResumeModal();
+  const menuOpen = openForPath === pathname;
+  const isCaseDetail = pathname.startsWith("/work/") && pathname !== "/work";
 
-  // Sync persisted theme on mount
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("arush-theme");
-      if (saved === "dark") {
-        document.documentElement.classList.add("theme-dark");
-        setIsDark(true);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  // Close menu on route change & ESC
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  const closeMenu = () => setOpenForPath(null);
+  const toggleMenu = () => setOpenForPath((prev) => (prev === pathname ? null : pathname));
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenForPath(null);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  // Live Gurugram clock
-  useEffect(() => {
-    const tick = () => {
-      try {
-        const time = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date());
-        setClock(`GURUGRAM · ${time}`);
-      } catch {
-        setClock("GURUGRAM · IST");
-      }
-    };
-    tick();
-    const id = window.setInterval(tick, 30000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  // Detect footer visibility so bottom chrome + topbar ink adapt smoothly
-  useEffect(() => {
-    const checkFooter = () => {
-      const footer = document.querySelector<HTMLElement>(".f-footer");
-      if (!footer) {
-        setAtFooter(false);
-        return;
-      }
-      const rect = footer.getBoundingClientRect();
-      setAtFooter(rect.top < window.innerHeight * 0.72);
-    };
-
-    checkFooter();
-    window.addEventListener("scroll", checkFooter, { passive: true });
-    window.addEventListener("resize", checkFooter, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("scroll", checkFooter);
-      window.removeEventListener("resize", checkFooter);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [pathname]);
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    document.documentElement.classList.toggle("theme-dark", next);
-    try {
-      localStorage.setItem("arush-theme", next ? "dark" : "light");
-    } catch {
-      // ignore
-    }
-  };
-
-  const isSubpage = pathname !== "/";
-  const backHref = pathname.startsWith("/work/") ? "/work" : "/";
-  const hideBottomChrome = atFooter || menuOpen;
+  }, [menuOpen]);
 
   return (
     <>
-      <header
-        className={`f-topbar ${menuOpen ? "is-menu-open" : ""} ${
-          atFooter && !isDark ? "is-over-dark" : ""
-        }`}
-      >
-        <Link href="/" className="f-brand" aria-label={`${PROFILE.name} Home`}>
-          <BrandWordmark size="sm" />
-          <span className="f-brand-last">Srivastava</span>
+      <header className={`topbar ${menuOpen ? "is-open" : ""}`}>
+        <Link
+          href="/"
+          className="topbar-mark"
+          aria-label={`${PROFILE.name} — Home`}
+          onClick={closeMenu}
+        >
+          <span className="topbar-wordmark" aria-hidden="true">
+            ARUSH
+          </span>
+          <span className="topbar-surname">Srivastava</span>
         </Link>
 
-        {isSubpage && (
-          <Link href={backHref} className="f-topbar-back">
+        {isCaseDetail && !menuOpen && (
+          <Link href="/work" className="topbar-chip topbar-back">
             BACK
           </Link>
         )}
 
-        <div className="f-topbar-right">
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="f-topbar-link"
-          >
-            RESUME
-          </a>
-
+        <div className="topbar-right">
           <button
             type="button"
-            onClick={toggleTheme}
-            className="f-theme-btn"
-            aria-label={isDark ? "Switch to light paper theme" : "Switch to dark charcoal theme"}
-            title={isDark ? "Light paper mode" : "Dark mode"}
-          >
-            <span className={`f-theme-disc ${isDark ? "is-dark" : ""}`} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="f-topbar-link f-menu-trigger"
+            className="topbar-chip"
             aria-expanded={menuOpen}
             aria-controls="site-menu-overlay"
+            onClick={toggleMenu}
           >
             {menuOpen ? "CLOSE" : "MENU"}
           </button>
         </div>
       </header>
 
-      {/* Full-Screen Frosted Overlay Menu */}
       <div
         id="site-menu-overlay"
-        className={`f-menu-overlay ${menuOpen ? "is-open" : ""}`}
+        className={`menu-overlay ${menuOpen ? "is-open" : ""}`}
         aria-hidden={!menuOpen}
       >
-        <nav className="f-menu-nav" aria-label="Full Screen Navigation">
-          {[
-            { label: "Home", href: "/", external: false },
-            { label: "About me", href: "/#about", external: false },
-            { label: "Work", href: "/work", external: false },
-            { label: "Approach", href: "/#approach", external: false },
-            { label: "Resume ↗", href: PROFILE.resumeUrl, external: true },
-            { label: "Contact", href: "#contact", external: false },
-          ].map((item, idx) =>
-            item.external ? (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="f-menu-link"
-                style={{ transitionDelay: `${80 + idx * 45}ms` }}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ) : (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="f-menu-link"
-                style={{ transitionDelay: `${80 + idx * 45}ms` }}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </Link>
-            )
-          )}
+        <nav className="menu-overlay-nav" aria-label="Full-screen Navigation">
+          <Link href="/" className="menu-overlay-link" onClick={closeMenu}>
+            Home
+          </Link>
+          <Link href="/work" className="menu-overlay-link" onClick={closeMenu}>
+            Work
+          </Link>
+          <Link href="/#approach" className="menu-overlay-link" onClick={closeMenu}>
+            About
+          </Link>
+          <button
+            type="button"
+            className="menu-overlay-link menu-overlay-btn"
+            onClick={() => {
+              closeMenu();
+              openResume();
+            }}
+          >
+            Resume <span className="menu-overlay-arrow">↗</span>
+          </button>
+          <Link href="/#contact" className="menu-overlay-link" onClick={closeMenu}>
+            Contact
+          </Link>
         </nav>
 
-        <div className="f-menu-meta">
-          <a href={`mailto:${PROFILE.contact.email}`}>{PROFILE.contact.email}</a>
-          <a href={PROFILE.contact.linkedin} target="_blank" rel="noopener noreferrer">
+        <div className="menu-overlay-meta">
+          <a href={`mailto:${PROFILE.contact.email}`} className="menu-overlay-sub">
+            {PROFILE.contact.email}
+          </a>
+          <span className="menu-overlay-dot" aria-hidden="true">
+            ·
+          </span>
+          <a
+            href={PROFILE.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="menu-overlay-sub"
+          >
             LINKEDIN ↗
           </a>
+          <span className="menu-overlay-dot" aria-hidden="true">
+            ·
+          </span>
+          <span className="menu-overlay-sub">{PROFILE.location}</span>
         </div>
-      </div>
-
-      {/* Bottom Floating Corner Chrome */}
-      <div className={`f-bottom-chrome ${hideBottomChrome ? "is-hidden" : ""}`}>
-        <Link href="/work" className="f-corner-pill">
-          SEE ALL PROJECTS ↗
-        </Link>
-        <span className="f-corner-pill f-clock-pill" aria-label="Local time in Gurugram">
-          <span className="f-live-pulse" aria-hidden="true" />
-          {clock}
-        </span>
       </div>
     </>
   );

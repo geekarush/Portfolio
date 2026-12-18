@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { EditorialCanvas } from "@/components/EditorialCanvas";
-import { EditorialPreloader } from "@/components/EditorialPreloader";
-import { CustomCursor } from "@/components/CustomCursor";
+import { DarkEditorialBackground } from "@/components/DarkEditorialBackground";
+import { ResumeModalProvider } from "@/components/ResumeModal";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -33,16 +32,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
-        <EditorialPreloader />
-        <EditorialCanvas />
-        <CustomCursor />
-        <Header />
-        <div className="page-shell">
-          {children}
-          <Footer />
-        </div>
+        <ResumeModalProvider>
+          <DarkEditorialBackground />
+          <Header />
+          <div className="page-shell">
+            {children}
+            <Footer />
+          </div>
+        </ResumeModalProvider>
       </body>
     </html>
   );

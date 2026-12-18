@@ -48,16 +48,13 @@ const MOCKUPS: Record<CaseStudy["id"], MockupMeta> = {
 
 export function getFrameBackground(id: CaseStudy["id"]): string {
   const map: Record<CaseStudy["id"], string> = {
-    medtrack:
-      "radial-gradient(85% 80% at 30% 45%, #162022 0%, #13171b 70%, #121519 100%)",
-    harvestly:
-      "radial-gradient(85% 80% at 24% 38%, #21262a 0%, #16191e 62%, #13161b 100%)",
+    medtrack: "radial-gradient(95% 85% at 50% 45%, rgba(0, 137, 123, 0.14) 0%, #171717 75%), #171717",
+    harvestly: "radial-gradient(95% 85% at 50% 45%, rgba(46, 125, 50, 0.12) 0%, #171717 75%), #171717",
     "pawsitively-perfect":
-      "radial-gradient(85% 80% at 50% 48%, #1b1c1f 0%, #15181c 72%, #13161b 100%)",
-    specscart:
-      "radial-gradient(85% 80% at 50% 50%, #11161b 0%, #0d1115 72%, #0b0f13 100%)",
-    "days-ahead": "#131418",
-    skinq: "#131418",
+      "radial-gradient(95% 85% at 50% 45%, rgba(121, 85, 72, 0.14) 0%, #171717 75%), #171717",
+    specscart: "radial-gradient(95% 85% at 50% 45%, rgba(13, 148, 136, 0.12) 0%, #171717 75%), #171717",
+    "days-ahead": "radial-gradient(95% 85% at 50% 45%, rgba(255, 84, 40, 0.12) 0%, #171717 75%), #171717",
+    skinq: "radial-gradient(95% 85% at 50% 45%, rgba(112, 80, 255, 0.12) 0%, #171717 75%), #171717",
   };
   return map[id];
 }
@@ -74,7 +71,6 @@ export function ProjectArtboard({
   priority?: boolean;
 }) {
   const mockup = MOCKUPS[id];
-  const stageBg = getFrameBackground(id);
 
   const sizes =
     variant === "hero"
@@ -84,7 +80,7 @@ export function ProjectArtboard({
         : "(max-width: 767px) 100vw, 68vw";
 
   return (
-    <div className="mockup-stage" style={{ background: stageBg }}>
+    <div className="mockup-stage">
       <div className={`mockup-fit-box ${mockup.ratioClass}`}>
         <Image
           src={mockup.src}

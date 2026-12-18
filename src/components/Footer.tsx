@@ -1,36 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PROFILE } from "@/data/portfolio";
-import { BrandWordmark } from "./BrandWordmark";
+import { useResumeModal } from "@/components/ResumeModal";
 
-// Deterministic stepped pixel wall transitioning light paper into dark charcoal footer
-const PIXEL_COLS = 36;
-const PIXEL_PATTERN: { col: number; row: number }[] = [
-  { col: 0, row: 1 }, { col: 0, row: 2 }, { col: 1, row: 2 }, { col: 2, row: 0 },
-  { col: 2, row: 2 }, { col: 3, row: 1 }, { col: 4, row: 2 }, { col: 5, row: 0 },
-  { col: 5, row: 1 }, { col: 5, row: 2 }, { col: 6, row: 2 }, { col: 7, row: 1 },
-  { col: 8, row: 2 }, { col: 9, row: 1 }, { col: 9, row: 2 }, { col: 10, row: 0 },
-  { col: 11, row: 2 }, { col: 12, row: 1 }, { col: 12, row: 2 }, { col: 13, row: 1 },
-  { col: 14, row: 2 }, { col: 15, row: 0 }, { col: 16, row: 2 }, { col: 17, row: 1 },
-  { col: 17, row: 2 }, { col: 18, row: 2 }, { col: 19, row: 1 }, { col: 20, row: 0 },
-  { col: 20, row: 1 }, { col: 21, row: 2 }, { col: 22, row: 1 }, { col: 23, row: 2 },
-  { col: 24, row: 0 }, { col: 24, row: 2 }, { col: 25, row: 1 }, { col: 26, row: 2 },
-  { col: 27, row: 1 }, { col: 27, row: 2 }, { col: 28, row: 2 }, { col: 29, row: 0 },
-  { col: 30, row: 1 }, { col: 30, row: 2 }, { col: 31, row: 2 }, { col: 32, row: 1 },
-  { col: 33, row: 2 }, { col: 34, row: 0 }, { col: 34, row: 1 }, { col: 35, row: 2 },
-];
+const MARQUEE_ITEMS = [
+  { word: "RESEARCH", dotColor: "#7050ff" },
+  { word: "DESIGN", dotColor: "#ff5428" },
+  { word: "SYSTEMS", dotColor: "#7050ff" },
+  { word: "PRODUCT", dotColor: "#ff5428" },
+  { word: "UX/UI", dotColor: "#7050ff" },
+] as const;
 
-const MARQUEE_WORDS = [
-  { text: "UX RESEARCH", color: "#7050ff" },
-  { text: "UI SYSTEMS", color: "#ff5428" },
-  { text: "PROTOTYPING", color: "#7050ff" },
-  { text: "PRODUCT", color: "#ff5428" },
-];
+function MarqueeTrack({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <div className="footer-marquee-track" aria-hidden={hidden}>
+      {MARQUEE_ITEMS.map((item, idx) => (
+        <div key={idx} className="footer-marquee-group">
+          <span className="footer-marquee-word">{item.word}</span>
+          <span className="footer-marquee-pixel" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="13" y="0" width="13" height="13" fill={item.dotColor} />
+              <rect x="0" y="13" width="13" height="13" fill={item.dotColor} />
+            </svg>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function Footer() {
+  const [clock, setClock] = useState("GURUGRAM, IST");
   const [copied, setCopied] = useState(false);
+  const { openResume } = useResumeModal();
+
+  useEffect(() => {
+    const tick = () => {
+      try {
+        const time = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date());
+        setClock(`GURUGRAM · ${time} IST`);
+      } catch {
+        setClock("GURUGRAM · IST");
+      }
+    };
+    tick();
+    const id = window.setInterval(tick, 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const handleCopyEmail = () => {
     if (navigator.clipboard) {
@@ -45,138 +68,118 @@ export function Footer() {
   };
 
   return (
-    <div className="f-footer-shell">
-      {/* Stepped Pixelated Block-Dithered Transition Band */}
-      <div className="f-pixel-transition" aria-hidden="true">
-        <svg
-          className="f-pixel-transition-svg"
-          viewBox={`0 0 ${PIXEL_COLS * 32} 128`}
-          preserveAspectRatio="none"
-        >
-          {PIXEL_PATTERN.map((cell, idx) => (
-            <rect
-              key={idx}
-              x={cell.col * 32}
-              y={cell.row * 32}
-              width={33}
-              height={33}
-              fill="#171717"
-            />
-          ))}
-          {/* Solid base row connecting seamlessly into footer */}
-          <rect x={0} y={96} width={PIXEL_COLS * 32} height={33} fill="#171717" />
-        </svg>
-      </div>
-
-      <footer id="contact" className="f-footer">
-        <div className="f-footer-center">
-          <h2 className="f-footer-title">Let’s make something meaningful.</h2>
-          <p className="f-footer-sub">
-            Open to UX &amp; product design roles, live product audits, and building calm,
-            conversion-focused digital experiences.
+    <footer id="contact" className="fausto-footer">
+      <div className="fausto-footer-body">
+        <div className="fausto-footer-cta">
+          <h2 className="fausto-footer-h2">
+            Let’s make
+            <br />
+            something interesting.
+          </h2>
+          <p className="fausto-footer-sub">
+            I’m always open to new product challenges, thoughtful UX collaborations, and
+            opportunities to craft clarity-driven digital experiences.
           </p>
-
-          <div className="f-footer-cta-row">
-            <a href={`mailto:${PROFILE.contact.email}`} className="f-btn f-btn--solid">
-              <span>GET IN TOUCH ↗</span>
-            </a>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="f-btn f-btn--dark-outline"
-            >
-              <span>{copied ? "EMAIL COPIED ✓" : "COPY EMAIL"}</span>
-            </button>
-          </div>
-
-          <div className="f-footer-wordmark">
-            <BrandWordmark size="lg" monochrome />
-          </div>
-
-          <nav className="f-footer-nav" aria-label="Footer Navigation">
-            <Link href="/">HOME</Link>
-            <Link href="/#about">ABOUT ME</Link>
-            <Link href="/work">WORK</Link>
-            <Link href="/#approach">APPROACH</Link>
-            <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer">
-              RESUME
-            </a>
-          </nav>
+          <a href={`mailto:${PROFILE.contact.email}`} className="fausto-footer-btn">
+            <span>GET IN TOUCH</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
-        <div className="f-footer-bar">
-          <div className="f-footer-bar-left">
+        <div className="fausto-footer-brand-block">
+          <Link href="/" className="fausto-footer-mark" aria-label={`${PROFILE.name} — Home`}>
+            ARUSH
+          </Link>
+
+          <nav className="fausto-footer-nav" aria-label="Footer Navigation">
+            <Link href="/" className="fausto-footer-nav-link">
+              HOME
+            </Link>
+            <Link href="/work" className="fausto-footer-nav-link">
+              WORK
+            </Link>
+            <Link href="/#approach" className="fausto-footer-nav-link">
+              APPROACH
+            </Link>
             <button
               type="button"
-              onClick={handleCopyEmail}
-              className="f-footer-mono-link"
-              title="Click to copy email"
+              onClick={openResume}
+              className="fausto-footer-nav-link fausto-footer-nav-btn"
             >
-              {PROFILE.contact.email.toUpperCase()}
+              RESUME
             </button>
-            <a href={PROFILE.contact.phoneHref} className="f-footer-mono-link">
+            <a href={`mailto:${PROFILE.contact.email}`} className="fausto-footer-nav-link">
+              CONTACT
+            </a>
+          </nav>
+
+          <div className="fausto-footer-legal">
+            <span className="fausto-footer-legal-item">{clock}</span>
+            <a href={PROFILE.contact.phoneHref} className="fausto-footer-legal-item is-link">
               {PROFILE.contact.phone}
             </a>
           </div>
+        </div>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="f-footer-top"
-            aria-label="Back to top"
-            title="Back to top"
-          >
-            <span>↑</span>
-          </button>
+        <div className="fausto-footer-utility">
+          <div className="fausto-footer-util-left">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="fausto-footer-util-link"
+              title="Click to copy email address"
+            >
+              {PROFILE.contact.email}
+            </button>
+          </div>
 
-          <div className="f-footer-bar-right">
+          <div className="fausto-footer-util-center">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="fausto-top-btn"
+              aria-label="Back to top"
+              title="Back to top"
+            >
+              ↑
+            </button>
+          </div>
+
+          <div className="fausto-footer-util-right">
             <a
               href={PROFILE.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="f-footer-mono-link"
+              className="fausto-footer-util-link"
             >
               LINKEDIN
             </a>
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="f-footer-mono-link"
+            <button
+              type="button"
+              onClick={openResume}
+              className="fausto-footer-util-link"
             >
               RESUME
-            </a>
-            <a href={`mailto:${PROFILE.contact.email}`} className="f-footer-mono-link">
+            </button>
+            <a href={`mailto:${PROFILE.contact.email}`} className="fausto-footer-util-link">
               EMAIL
             </a>
           </div>
         </div>
-      </footer>
+      </div>
 
-      {/* Signature Neon-Lime Scrolling Marquee Band */}
-      <div className="f-marquee-band" aria-hidden="true">
-        <div className="f-marquee-track">
-          {[0, 1].map((dup) => (
-            <ul key={dup} className="f-marquee-list">
-              {MARQUEE_WORDS.map((item) => (
-                <li key={`${dup}-${item.text}`} className="f-marquee-item">
-                  <span className="f-marquee-word">{item.text}</span>
-                  <span className="f-marquee-pixels">
-                    <span style={{ background: item.color }} />
-                    <span style={{ background: item.color }} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ))}
+      <div className="footer-marquee" aria-label="Design disciplines">
+        <div className="footer-marquee-rail">
+          <MarqueeTrack />
+          <MarqueeTrack hidden />
         </div>
       </div>
 
       {copied && (
-        <div className="f-toast" role="status" aria-live="polite">
-          COPIED · {PROFILE.contact.email.toUpperCase()}
+        <div className="toast" role="status" aria-live="polite">
+          Copied: {PROFILE.contact.email}
         </div>
       )}
-    </div>
+    </footer>
   );
 }

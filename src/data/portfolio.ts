@@ -181,8 +181,8 @@ export const PROFILE = {
   role: "User Experience Designer",
   location: "Gurugram, Haryana",
   bio: "I am a product designer who understands the power of design in shaping technology. As a business graduate, I also possess the skills to drive business growth. My passion lies in solving user problems and ensuring that they can complete their tasks effectively and efficiently when using digital products and services.",
-  resumeUrl:
-    "https://docs.google.com/document/d/1PaIpEmZhqIbVg--3todKYuUhLlx31jRx/edit?usp=sharing&ouid=106157513009548306240&rtpof=true&sd=true",
+  resumeUrl: "/resume/Arush-Srivastava-Resume.pdf",
+  resumeFileName: "Arush-Srivastava-Resume.pdf",
   contact: {
     email: "arushsrivastava14@gmail.com",
     phone: "+91 6386239311",
